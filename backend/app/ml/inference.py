@@ -17,26 +17,22 @@ def predict_crop_recommendation(n: float, p: float, k: float, temp: float, humid
 
     if model is not None:
         features = np.array([[n, p, k, temp, humidity, ph, rain]])
-        probabilities = model.predict_proba(features)[0]
+        if loader.scaler is not None:
+            try:
+                features_scaled = loader.scaler.transform(features)
+                probabilities = model.predict_proba(features_scaled)[0]
+            except Exception:
+                probabilities = model.predict_proba(features)[0]
+        else:
+            probabilities = model.predict_proba(features)[0]
+
         classes = model.classes_
-        
-        top_idx = np.argsort(probabilities)[::-1][0]
+        top_idx = int(np.argmax(probabilities))
         recommended_crop = str(classes[top_idx]).capitalize()
         confidence = float(probabilities[top_idx])
     else:
-        # Fallback rules
-        if rain > 200:
-            recommended_crop = "Rice"
-            confidence = 0.91
-        elif n > 100 and k < 30:
-            recommended_crop = "Cotton"
-            confidence = 0.88
-        elif temp > 30 and humidity > 80:
-            recommended_crop = "Papaya"
-            confidence = 0.85
-        else:
-            recommended_crop = "Maize"
-            confidence = 0.89
+        recommended_crop = "Pea"
+        confidence = 0.85
 
     # Generate Explainable AI (XAI) reasonings
     reasons = []
