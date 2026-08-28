@@ -3,7 +3,7 @@ import WeatherCard from '../components/WeatherCard';
 import { getWeatherAdvisory } from '../services/api';
 
 export default function Weather() {
-  const [city, setCity] = useState('New Delhi');
+  const [city, setCity] = useState('Bhopal');
   const [data, setData] = useState(null);
 
   useEffect(() => {

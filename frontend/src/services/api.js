@@ -12,7 +12,7 @@ export const getCropRecommendation = async (payload) => {
   return response.data;
 };
 
-export const getWeatherAdvisory = async (city = 'New Delhi') => {
+export const getWeatherAdvisory = async (city = 'Bhopal') => {
   const response = await api.get(`/weather/current?city=${encodeURIComponent(city)}`);
   return response.data;
 };

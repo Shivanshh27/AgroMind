@@ -12,7 +12,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    getWeatherAdvisory('New Delhi').then((data) => {
+    getWeatherAdvisory('Bhopal').then((data) => {
       setWeather(data.weather);
       setAdvisory(data.advisory);
     }).catch((err) => console.error(err));

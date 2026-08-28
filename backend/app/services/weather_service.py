@@ -1,7 +1,7 @@
 import httpx
 from app.config import settings
 
-async def get_weather_data(city: str = "New Delhi") -> dict:
+async def get_weather_data(city: str = "Bhopal") -> dict:
     if settings.OPENWEATHER_API_KEY:
         try:
             url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&units=metric&appid={settings.OPENWEATHER_API_KEY}"
