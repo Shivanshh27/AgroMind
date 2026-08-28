@@ -16,7 +16,7 @@ def main():
     print("=== AgroMind Machine Learning Model Training Pipeline ===")
     print("=" * 55)
 
-    dataset_path = os.path.join(os.path.dirname(__file__), "data", "Crop_recommendation.csv")
+    dataset_path = os.path.join(os.path.dirname(__file__), "data", "bhopal_crop_recommendation.csv")
     if not os.path.exists(dataset_path):
         raise FileNotFoundError(f"Dataset not found at {dataset_path}")
 
