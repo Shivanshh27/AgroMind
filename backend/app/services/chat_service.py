@@ -187,7 +187,9 @@ async def generate_agricultural_advice(request: ChatRequest) -> dict:
                 else:
                     raise e
 
-        raise last_error
+        if last_error is not None:
+            raise last_error
+        raise RuntimeError("No suitable LangChain Groq model could be loaded.")
 
     except Exception as exc:
         return {
