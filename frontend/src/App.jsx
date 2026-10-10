@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Dashboard from './pages/Dashboard';
 import Recommendations from './pages/Recommendations';
 import Weather from './pages/Weather';
+import ChatWidget from './components/ChatWidget';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
             <Route path="/weather" element={<Weather />} />
           </Routes>
         </main>
+        <ChatWidget />
       </div>
     </Router>
   );

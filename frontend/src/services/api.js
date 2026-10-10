@@ -17,4 +17,9 @@ export const getWeatherAdvisory = async (city = 'Bhopal') => {
   return response.data;
 };
 
+export const sendChatMessage = async (payload) => {
+  const response = await api.post('/chat/message', payload);
+  return response.data;
+};
+
 export default api;
